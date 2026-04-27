@@ -13,15 +13,36 @@ There was a cool breeze, it was maybe 20 degrees C. The students were bundled up
 
 <h2>Vocabulary</h2>
 <ul>
-    <li>degree = a unit of measurement for  temperature, angles(360 degrees in a circle), or severity (third degree burn)</li>
-    <li>bundled up = wearing warm clothes</li>
-    <li>shivering = shaking because of cold</li>
-    <li>cool breeze = light wind that feels nice</li>
+    <li onclick="showMeaning('degree = a unit of measurement')">degree</li>
+    <li onclick="showMeaning('bundled up = wearing warm clothes')">bundled up</li>
+    <li onclick="showMeaning('shivering = shaking because of cold')">shivering</li>
+    <li onclick="showMeaning('cool breeze = light wind that feels nice')">cool breeze</li>
 </ul>
+
+<p id="meaning"></p>
 
 <h2>Questions</h2>
 <p>1. Why were the students cold?</p>
-<p>2. What does "bundled up" mean?</p>
+<input type="text" id="answer1">
+<button onclick="checkAnswer()">Check Answer</button>
+
+<p id="result"></p>
+
+<script>
+function showMeaning(text) {
+    document.getElementById("meaning").innerText = text;
+}
+
+function checkAnswer() {
+    let answer = document.getElementById("answer1").value.toLowerCase();
+
+    if(answer.includes("cold") || answer.includes("weather")) {
+        document.getElementById("result").innerText = "Good!";
+    } else {
+        document.getElementById("result").innerText = "Try again.";
+    }
+}
+</script>
 
 </body>
 </html>
