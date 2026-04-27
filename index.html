@@ -2,28 +2,60 @@
 <html>
 <head>
     <title>My First English Lesson</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .vocab {
+            cursor: pointer;
+            color: blue;
+        }
+
+        .vocab:hover {
+            text-decoration: underline;
+            color: darkblue;
+        }
+
+        #meaning {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+        }
+    </style>
 </head>
+
 <body>
 
 <h1>A Day in Isaan</h1>
 
 <p>
-There was a cool breeze, it was maybe 20 degrees C. The students were bundled up in hoodies and blankets, shivering and saying “nao mak.”
+There was a <span class="vocab" onclick="showMeaning('cool breeze = light wind that feels nice')">cool breeze</span>, 
+it was maybe <span class="vocab" onclick="showMeaning('degree = a unit for temperature')">20 degrees</span> C. 
+The students were <span class="vocab" onclick="showMeaning('bundled up = wearing warm clothes')">bundled up</span> 
+in hoodies and blankets, <span class="vocab" onclick="showMeaning('shivering = shaking because of cold')">shivering</span> 
+and saying “nao mak.”
 </p>
 
-<h2>Vocabulary</h2>
-<ul>
-    <li onclick="showMeaning('degree = a unit of measurement')">degree</li>
-    <li onclick="showMeaning('bundled up = wearing warm clothes')">bundled up</li>
-    <li onclick="showMeaning('shivering = shaking because of cold')">shivering</li>
-    <li onclick="showMeaning('cool breeze = light wind that feels nice')">cool breeze</li>
-</ul>
+<p><b>👉 Click the blue words to learn their meaning</b></p>
 
 <p id="meaning"></p>
 
-<h2>Questions</h2>
-<p>1. Why were the students cold?</p>
+<h2>Practice</h2>
+
+<p>Why were the students cold?</p>
 <input type="text" id="answer1">
+<br>
 <button onclick="checkAnswer()">Check Answer</button>
 
 <p id="result"></p>
@@ -36,10 +68,10 @@ function showMeaning(text) {
 function checkAnswer() {
     let answer = document.getElementById("answer1").value.toLowerCase();
 
-    if(answer.includes("cold") || answer.includes("weather")) {
-        document.getElementById("result").innerText = "Good!";
+    if(answer.includes("20") || answer.includes("cold")) {
+        document.getElementById("result").innerText = "Nice 👍";
     } else {
-        document.getElementById("result").innerText = "Try again.";
+        document.getElementById("result").innerText = "Try again 🙂";
     }
 }
 </script>
